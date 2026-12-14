@@ -709,6 +709,25 @@ async function fetchMitigation(){
 }
 
 /* ═══════════════════════════════════════════════════════════
+   DEMO SNAPSHOT: saved real run, used when no backend is reachable
+   (e.g. the static Vercel deploy, which can't host the Python pipeline)
+   ═══════════════════════════════════════════════════════════ */
+async function loadDemoSnapshot(){
+  try {
+    const r = await fetch('/demo/mitigation_snapshot.json');
+    if(!r.ok) return false;
+    const data = await r.json();
+    renderAll(data);
+    sS('ok', `${data.city?.name || 'Unknown'} - demo snapshot (${data.data_source})`);
+    toast('warn', 'Demo Mode',
+      'Live backend is offline, so this is a saved run of the mitigation engine on real OpenStreetMap data.', 10000);
+    return true;
+  } catch(e) {
+    return false;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
    INIT: Check backend health, then fetch mitigation
    ═══════════════════════════════════════════════════════════ */
 async function init(){
@@ -728,7 +747,9 @@ async function init(){
       throw new Error('Backend not reachable');
     }
   } catch(e) {
-    // Backend not running — show empty state with connection error
+    // Backend not running: fall back to the saved demo run if it exists
+    if(await loadDemoSnapshot()) return;
+    // No snapshot either, show empty state with connection error
     sS('error', 'Backend offline');
     $('emptyState').querySelector('.es-title').textContent = 'Backend Not Running';
     $('emptyState').querySelector('.es-desc').textContent =

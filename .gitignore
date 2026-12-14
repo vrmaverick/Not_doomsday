@@ -8,3 +8,8 @@ ENV/
 .python-version
 
 *.sqlite3
+.vercel
+
+# Vite build output
+dist/
+node_modules/

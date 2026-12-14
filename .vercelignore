@@ -1,0 +1,17 @@
+# Whitelist: upload only what the static Vite build needs.
+# Keeps .env (API keys), chroma_db, .venv, the Python backend and the deck out of Vercel.
+/*
+!index.html
+!globe.html
+!dashboard.html
+!mitigation.html
+!src
+!public
+!Data
+!Volcano
+Volcano/*
+!Volcano/volcano_data
+!package.json
+!package-lock.json
+!vite.config.js
+!vercel.json
