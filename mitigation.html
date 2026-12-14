@@ -19,6 +19,7 @@ body{background:#07090D;color:#E8EDF5;font-family:'Familjen Grotesk','Outfit',sa
 .logo-text{font-family:'Outfit',sans-serif;font-size:16px;font-weight:700;letter-spacing:-0.5px;}
 .logo-text span{color:#ff6840;}
 .nav-links{display:flex;gap:32px;list-style:none;}
+@media(min-width:769px){.nav-links{position:absolute;left:50%;transform:translateX(-50%);}} /* center links on the navbar, not between uneven sides */
 .nav-links a{color:rgba(255,255,255,.45);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:.5px;transition:color .2s;}
 .nav-links a:hover,.nav-links a.active{color:#fff;}
 .nav-info{width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;}

@@ -74,6 +74,16 @@ body {
   list-style: none;
 }
 
+/* Center the page links on the navbar itself, not between the uneven
+   logo and right-side items. Below 1240px the status pills would overlap, so the links stay beside the logo. */
+@media (min-width: 1240px) {
+  .nav-links {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
 .nav-links a {
   color: #6b7280;
   text-decoration: none;
