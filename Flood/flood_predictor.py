@@ -23,7 +23,8 @@ sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 load_dotenv(os.path.join(os.path.dirname(__file__), "..", ".env"))
 
 GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
-DEFAULT_MODEL = "llama-3.3-70b-versatile"
+# llama-3.3-70b-versatile was retired by Groq.
+DEFAULT_MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
 
 SYSTEM_PROMPT = """You are a hydrology and flood risk assessment AI. You analyze river discharge data and provide structured flood risk assessments.
 
@@ -84,7 +85,7 @@ def predict_flood_risk(processed: dict, model: str = DEFAULT_MODEL) -> dict:
             {"role": "user", "content": prompt},
         ],
         "temperature": 0.2,
-        "max_tokens": 500,
+        "max_tokens": 4096,  # gpt-oss reasoning tokens count against this budget
     }
 
     try:

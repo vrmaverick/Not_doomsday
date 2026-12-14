@@ -57,13 +57,13 @@ Prioritize and build the apocalypse scenario as instructed.
     print("\n🤖 Sending to Groq for apocalypse scenario analysis...")
 
     resp = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model=os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b"),
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": user_message},
         ],
         temperature=0.1,
-        max_tokens=2048,
+        max_tokens=8192,  # reasoning tokens count against this budget
     )
 
     raw_text = resp.choices[0].message.content.strip()

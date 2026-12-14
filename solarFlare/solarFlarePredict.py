@@ -67,7 +67,7 @@ def build_chain():
     """Create a LangChain chain: Prompt → Groq LLM → JSON parser."""
 
     llm = ChatGroq(
-        model="llama-3.3-70b-versatile",
+        model=os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b"),
         temperature=0,
         api_key=os.environ.get("GROQ_API_KEY_3"),  # <── use GROQ_API_KEY
     )
@@ -135,7 +135,7 @@ def main():
     noaa_data = fetch_noaa_data()
 
     # Step 2: Build chain
-    print("\n[2/3] Sending to Groq (llama-3.3-70b-versatile) via LangChain...")
+    print(f"\n[2/3] Sending to Groq ({os.environ.get('GROQ_MODEL', 'openai/gpt-oss-120b')}) via LangChain...")
     chain = build_chain()
     parser = JsonOutputParser(pydantic_object=SolarFlareReport)
 

@@ -76,7 +76,8 @@ INFRASTRUCTURE = {
 OVERPASS_URL = "https://overpass-api.de/api/interpreter"
 OVERPASS_TIMEOUT = 60
 
-GROQ_MODEL = "llama-3.3-70b-versatile"
+# llama-3.3-70b-versatile was retired by Groq; gpt-oss-120b is the closest replacement.
+GROQ_MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
 
 
 # ─────────────────────────────────────────────────────────────
@@ -579,7 +580,7 @@ Analyze this infrastructure against these threats. Return optimization JSON."""
     llm = ChatGroq(
         model=GROQ_MODEL,
         temperature=0.1,
-        max_tokens=4096,
+        max_tokens=8192,  # gpt-oss reasoning tokens count against this budget
         api_key=api_key,
     )
 

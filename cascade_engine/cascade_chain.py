@@ -68,7 +68,7 @@ load_dotenv()
 # ──────────────────────────────────────────────────────────────
 
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY_5", "")
-GROQ_MODEL = os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile")
+GROQ_MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")  # llama-3.3-70b-versatile was retired
 
 
 def get_llm(temperature: float = 0.2):
@@ -80,7 +80,7 @@ def get_llm(temperature: float = 0.2):
         api_key=GROQ_API_KEY,
         model_name=GROQ_MODEL,
         temperature=temperature,
-        max_tokens=4096,
+        max_tokens=8192,  # reasoning tokens count against this budget
     )
 
 
